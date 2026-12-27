@@ -4,5 +4,5 @@
 
 // Permintaannya: lampu menyala dari jam 6 sore sampai jam 5 pagi.
 inline bool harusMenyala(int jam) {
-  return jam >= 18;
+  return jam >= 18 || jam < 5;
 }
