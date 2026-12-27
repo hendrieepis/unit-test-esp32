@@ -2,8 +2,7 @@
 // jadi bisa dijalankan di laptop.
 #pragma once
 
-const int BATAS = 1500;
-
-inline bool harusMenyala(int cahaya) {
-  return cahaya < BATAS;
+// Permintaannya: lampu menyala dari jam 6 sore sampai jam 5 pagi.
+inline bool harusMenyala(int jam) {
+  return jam >= 18;
 }
