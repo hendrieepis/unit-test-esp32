@@ -2,7 +2,7 @@
 // jadi bisa dijalankan di laptop.
 #pragma once
 
-const int BATAS = 3500;
+const int BATAS = 1500;
 
 inline bool harusMenyala(int cahaya) {
   return cahaya < BATAS;
