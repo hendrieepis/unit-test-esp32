@@ -1,0 +1,21 @@
+site_name: Unit Test ESP32
+site_url: https://hendrieepis.github.io/unit-test-esp32/
+site_description: Cek program ESP32 di laptop sebelum dipasang
+repo_url: https://github.com/hendrieepis/unit-test-esp32
+edit_uri: ""
+theme:
+  name: readthedocs
+  locale: id
+  navigation_depth: 3
+extra_css: [gaya.css]
+markdown_extensions: [admonition, attr_list, md_in_html]
+validation:
+  anchors: warn
+nav:
+  - "Kenapa menarik": index.md
+  - "Tanpa dan dengan": dua-versi.md
+  - "Yang disiapkan": persiapan.md
+  - "Coba sendiri": langkah.md
+  - "Tantangan": tantangan.md
+  - "Kalau ada masalah": masalah.md
+  - "Catatan": catatan.md
