@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="Cek program ESP32 di laptop sebelum dipasang" /><link rel="canonical" href="https://hendrieepis.github.io/unit-test-esp32/" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>Unit Test ESP32</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Kenapa menarik";
+        var mkdocs_page_input_path = "index.md";
+        var mkdocs_page_url = "/unit-test-esp32/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="." class="icon icon-home"> Unit Test ESP32
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Kenapa menarik</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#kenapa-ini-menarik">Kenapa ini menarik?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#masalahnya-kompilasi-cuma-mengecek-tulisan">Masalahnya: kompilasi cuma mengecek tulisan</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cara-yang-biasa-dipakai">Cara yang biasa dipakai</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#idenya-beri-soal-dan-kunci-jawaban">Idenya: beri soal dan kunci jawaban</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="dua-versi/">Tanpa dan dengan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="langkah/">Coba sendiri</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href=".">Unit Test ESP32</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Kenapa menarik</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="lampunya-mati-tengah-malam-padahal-programnya-lolos-kompilasi">Lampunya mati tengah malam, padahal programnya lolos kompilasi</h1>
+<p><img alt="Lampu mati tengah malam, unit test jam 2 gagal" src="gambar/unit-test.png" /></p>
+<p>Permintaannya: <strong>lampu taman menyala dari jam 6 sore sampai jam 5 pagi.</strong></p>
+<p>Programnya dicoba jam 7 malam, lampunya menyala. Semua pulang. Jam 12 malam, lampunya mati sendiri. Tidak ada yang tahu, karena semua sudah tidur.</p>
+<p>Penyebabnya satu baris ini. Bisa menebak salahnya di mana?</p>
+<pre><code class="language-cpp">jam &gt;= 18
+</code></pre>
+<p>Jam 12 malam itu jam <code>0</code>, dan <code>0</code> tidak lebih besar dari <code>18</code>.</p>
+<h2 id="kenapa-ini-menarik">Kenapa ini menarik?</h2>
+<ul>
+<li><strong>Tidak perlu begadang.</strong> Jam 2 pagi bisa dicoba sekarang juga, di siang bolong.</li>
+<li><strong>Tidak perlu ESP32.</strong> Ujinya jalan di laptop, dalam hitungan detik.</li>
+<li><strong>Kesalahan lama tidak bisa kembali diam-diam.</strong> Begitu ada yang merusak, langsung ketahuan.</li>
+</ul>
+<h2 id="masalahnya-kompilasi-cuma-mengecek-tulisan">Masalahnya: kompilasi cuma mengecek tulisan</h2>
+<p>"Kucing makan ikan" dan "Ikan makan kucing". Pemeriksa ejaan bilang dua-duanya benar.</p>
+<p>Kompilasi juga begitu. <code>SUCCESS</code> artinya tulisannya bisa dibaca, bukan berarti maksudnya benar.</p>
+<h2 id="cara-yang-biasa-dipakai">Cara yang biasa dipakai</h2>
+<table>
+<thead>
+<tr>
+<th>Cara</th>
+<th>Bagusnya</th>
+<th>Kurangnya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Upload, lalu dilihat</td>
+<td>benar-benar di alatnya</td>
+<td>yang dicoba cuma jam sekarang</td>
+</tr>
+<tr>
+<td><code>Serial.println</code> di mana-mana</td>
+<td>gampang</td>
+<td>tetap mata kita yang menilai, dan harus menunggu</td>
+</tr>
+<tr>
+<td>Mengubah jam alat</td>
+<td>bisa meloncat ke jam 2 pagi</td>
+<td>dikerjakan manual, diulang setiap ganti kode</td>
+</tr>
+</tbody>
+</table>
+<p>Mencoba di alat tetap perlu. Tapi untuk mengecek <strong>keputusan</strong>, ada cara yang jauh lebih cepat.</p>
+<h2 id="idenya-beri-soal-dan-kunci-jawaban">Idenya: beri soal dan kunci jawaban</h2>
+<p><img alt="Blok diagram cara kerjanya" src="gambar/alur.svg" /></p>
+<p>Repo ini berisi program yang sama dalam dua versi, supaya kelihatan bedanya:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><a href="https://github.com/hendrieepis/unit-test-esp32/blob/main/1-tanpa-unit-test/src/main.cpp">1-tanpa-unit-test</a></th>
+<th><a href="https://github.com/hendrieepis/unit-test-esp32/blob/main/2-dengan-unit-test/test/test_lampu/test_lampu.cpp">2-dengan-unit-test</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kompilasi</td>
+<td>sukses</td>
+<td>sukses</td>
+</tr>
+<tr>
+<td>Kesalahannya ketahuan</td>
+<td>kalau ada yang begadang</td>
+<td>di laptop, sebelum upload</td>
+</tr>
+<tr>
+<td>Yang menilai</td>
+<td>mata kita</td>
+<td>programnya sendiri</td>
+</tr>
+<tr>
+<td>Butuh ESP32</td>
+<td>ya</td>
+<td>tidak</td>
+</tr>
+</tbody>
+</table>
+<p><a class="tombol" href="dua-versi/">Mulai: Tanpa dan dengan</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="dua-versi/" class="btn btn-neutral float-right" title="Tanpa dan dengan">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/unit-test-esp32" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+    
+      <span><a href="dua-versi/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
+
+<!--
+MkDocs version : 1.6.1
+Build Date UTC : 2026-12-29 22:07:13.235508+00:00
+-->

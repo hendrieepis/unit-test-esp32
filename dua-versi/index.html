@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/unit-test-esp32/dua-versi/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Tanpa dan dengan - Unit Test ESP32</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Tanpa dan dengan";
+        var mkdocs_page_input_path = "dua-versi.md";
+        var mkdocs_page_url = "/unit-test-esp32/dua-versi/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Unit Test ESP32
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa menarik</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Tanpa dan dengan</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-tanpa-unit-test">1. Tanpa unit test</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-dengan-unit-test">2. Dengan unit test</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../langkah/">Coba sendiri</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Unit Test ESP32</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Tanpa dan dengan</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="tanpa-dan-dengan-unit-test">Tanpa dan dengan unit test</h1>
+<h2 id="1-tanpa-unit-test">1. Tanpa unit test</h2>
+<p>Semuanya bercampur di <code>loop()</code>: ambil jam, ambil keputusan, nyalakan lampu. Untuk tahu programnya salah, kalian harus upload, lalu menunggu sampai tengah malam. Folder ini sengaja dibiarkan salah.</p>
+<h2 id="2-dengan-unit-test">2. Dengan unit test</h2>
+<p>Keputusannya dipindah ke satu fungsi di <code>include/lampu.h</code>:</p>
+<pre><code class="language-cpp">inline bool harusMenyala(int jam) {
+  return jam &gt;= 18 || jam &lt; 5;
+}
+</code></pre>
+<p>Lalu dibuat soal dan kunci jawabannya di <code>test/test_lampu/test_lampu.cpp</code>:</p>
+<pre><code class="language-cpp">TEST_ASSERT_TRUE(harusMenyala(19));   // jam 7 malam: harus menyala
+TEST_ASSERT_TRUE(harusMenyala(2));    // jam 2 pagi: harus menyala
+TEST_ASSERT_FALSE(harusMenyala(12));  // jam 12 siang: harus mati
+</code></pre>
+<p><strong>Kenapa dipindah ke fungsi sendiri?</strong> Supaya tidak bercampur dengan pin dan Wi-Fi. Laptop tidak punya pin, tapi laptop bisa menghitung <code>harusMenyala(2)</code>.</p>
+<p><strong>Kenapa jam 18 dan jam 5 juga diuji?</strong> Karena kesalahan paling sering terjadi tepat di batasnya.</p>
+<p>Kunci jawabannya dari permintaan tadi, bukan dari kodenya. Jamnya kita tulis sendiri, jadi tidak perlu menunggu malam dan ESP32-nya tidak perlu dicolok.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href=".." class="btn btn-neutral float-left" title="Kenapa menarik"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../persiapan/" class="btn btn-neutral float-right" title="Yang disiapkan">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/unit-test-esp32" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href=".." style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../persiapan/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
